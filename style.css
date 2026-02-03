@@ -1,0 +1,56 @@
+*{
+    box-sizing: border-box;
+
+}
+main,header,nav,article,aside,footer,div{
+    border: solid black 1px;
+    padding: 10px;
+}
+nav ul{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/*oldalszerkezet kialakítása*/
+main{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+header,nav,footer{
+    flex: 0 0 100%;
+    text-align: center;
+}
+article{
+    flex: 1 0 60%;
+}
+aside{
+    flex: 1 0 40%;
+}
+
+/*divek elrendezése*/
+article{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-around;
+}
+article div{
+    flex: 1 0 calc(33% - 10px);
+}
+
+
+@media screen and (max-width:800px){
+    main{
+        flex-direction: column;
+    }
+}
+@media screen and (max-width:600px){
+    nav ul{
+        flex-direction:column;
+    }
+    article div{
+        flex: 1 0 100%;
+    }
+}
